@@ -1,0 +1,3214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Military Life Choices</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #fafafa;
+      --text: #000000;
+      --text-secondary: #000000;
+      --text-muted: #1a1a1a;
+      --border: #b0b0b0;
+      --border-strong: #707070;
+      --radius: 10px;
+      --radius-sm: 8px;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-sans);
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: none;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 24px 40px;
+    }
+
+    .viewport-fit {
+      height: calc(100vh - 24px);
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Header ── */
+    .page-header {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      text-align: left;
+    }
+
+    .page-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 4px;
+    }
+
+    .site-logo {
+      height: 184px;
+      width: auto;
+      display: block;
+    }
+
+    .user-guide-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .user-guide-link:hover { text-decoration: underline; }
+
+    .page-header p {
+      margin: 0;
+      color: var(--text);
+      font-size: 13px;
+      max-width: none;
+    }
+
+    /* ── Setup strip: compact single row ── */
+    .setup-strip {
+      margin-bottom: 8px;
+      width: 100%;
+      flex-shrink: 0;
+      text-align: left;
+    }
+
+    .setup-strip .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    .setup-strip .finances-bar {
+      justify-content: flex-start;
+      flex: none;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .setup-strip .field-group.path-field {
+      min-width: 120px;
+      flex: 0 1 150px;
+    }
+
+    .setup-strip .field-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .setup-strip select,
+    .setup-strip input[type="number"] {
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .setup-strip button {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .setup-strip .toolbar-actions {
+      margin-left: 0;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      letter-spacing: 0;
+      text-align: left;
+    }
+
+    .career-grid {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .career-card {
+      position: relative;
+      text-align: left;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      flex: 1;
+      min-width: 200px;
+      max-width: 280px;
+      transition: border-color 0.15s;
+    }
+
+    .career-card:hover { border-color: var(--border-strong); }
+
+    .career-card.selected {
+      border-color: var(--text);
+      background: var(--bg-subtle);
+    }
+
+    .career-card-top,
+    .career-card-body { padding: 0; background: none; color: inherit; }
+
+    .career-icon { font-size: 1.1rem; margin-bottom: 4px; display: block; }
+
+    .career-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin: 0 0 2px;
+    }
+
+    .career-branch {
+      font-size: 12px;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+
+    .career-desc { display: none; }
+
+    .career-stats {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .career-stat { font-size: 13px; color: var(--text); }
+    .career-stat strong { font-size: 13px; font-weight: 600; color: var(--text); display: inline; }
+
+    .career-check { display: none !important; }
+
+    .finances-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      padding: 0;
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 110px;
+    }
+
+    .field-group.wide { min-width: 120px; flex: 0 1 130px; }
+
+    .field-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    select, input[type="number"], input[type="text"] {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    select {
+      padding-right: 36px;
+      appearance: none;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23333' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 10px;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--text);
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--text);
+      color: var(--bg);
+      cursor: pointer;
+      font-size: 14px;
+      font-family: inherit;
+      font-weight: 600;
+    }
+
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { background: var(--bg-subtle); opacity: 1; }
+
+    .report-button { background: var(--text); }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+
+    /* ── Main workspace: chart + sidebar ── */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+      gap: 16px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      margin-bottom: 0;
+    }
+
+    .workspace-main {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-panel {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+      justify-content: flex-start;
+    }
+
+    .choice {
+      width: 88px;
+      height: 76px;
+      min-height: unset;
+      aspect-ratio: unset;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      transition: border-color 0.12s;
+      box-shadow: none;
+    }
+
+    .choice:hover { border-color: var(--text-muted); transform: none; }
+    .choice:active { cursor: grabbing; }
+
+    .icon { font-size: 26px; margin-bottom: 4px; }
+
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
+      text-align: center;
+      line-height: 1.2;
+      padding: 0 4px;
+    }
+
+    .chart-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px 8px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-bottom: none;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      line-height: 1.4;
+      z-index: 50;
+      min-width: 190px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .legend span { display: flex; align-items: center; gap: 6px; }
+
+    .dot {
+      width: 14px;
+      height: 4px;
+      display: inline-block;
+      border-radius: 2px;
+    }
+
+    .income { background: #16a34a; }
+    .base { background: #6b7280; }
+    .choice-expense { background: #f97316; }
+    .net { background: #2563eb; }
+    .portfolio { background: #7c3aed; }
+
+    .hint {
+      color: var(--text);
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    .warning {
+      margin-top: 0;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid #e8e8e8;
+      border-radius: var(--radius);
+      display: none;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .alerts-section {
+      margin: 0;
+    }
+
+    .alerts-section.has-alerts {
+      margin: 12px 0 28px;
+    }
+
+    .risk-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 8px 0;
+    }
+
+    .risk-item + .risk-item { border-top: 1px solid #ececec; }
+
+    .risk-icon { font-size: 14px; line-height: 1; margin-top: 2px; }
+
+    .risk-title, .risk-critical .risk-title, .risk-warning .risk-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .risk-detail { color: var(--text-secondary); font-weight: normal; font-size: 12px; }
+
+    .risk-critical { background: #fafafa; border-color: #e0e0e0; color: var(--text); }
+
+    /* ── Sidebar: AI advisor only ── */
+    .workspace-aside {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ai-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+    }
+
+    .ai-card-fixed {
+      flex-shrink: 0;
+    }
+
+    .ai-card .events-title,
+    .events-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .ai-note {
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .ai-button {
+      width: 100%;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px;
+      font-weight: 500;
+    }
+
+    .ai-response-wrap {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .ai-response-wrap.is-visible {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ai-response {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid #ececec;
+      line-height: 1.65;
+      color: var(--text);
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .choices-section {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+      gap: 16px;
+      align-items: start;
+      margin: 0 0 20px;
+    }
+
+    .choices-section .events-panel {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+
+    .choices-section .scenario-panel {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      font-size: 13px;
+    }
+
+    .events-panel .events-title { font-size: 0.95rem; margin-bottom: 10px; }
+
+    .event-row {
+      padding: 10px 0;
+      border-bottom: 1px solid #ececec;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .event-row:last-child { border-bottom: none; }
+
+    .remove {
+      color: #dc2626;
+      cursor: pointer;
+      font-size: 11px;
+      margin-top: 2px;
+      display: inline-block;
+      text-decoration: underline;
+    }
+
+    .remove:hover { color: #b91c1c; }
+
+    /* ── Below fold ── */
+    .story-section { margin-top: 32px; flex-shrink: 0; }
+
+    .section-head { margin-bottom: 16px; }
+
+    .step-badge { display: none; }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin: 0 0 4px;
+      color: var(--text);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .summary-section .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .summary-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .summary-card.highlight {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .summary-card .small {
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .summary-card .big {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .summary-card.highlight .small { color: var(--text-muted); }
+    .summary-card.highlight .big { color: var(--text); }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .scenario-panel,
+    .mentor-card,
+    .assumptions-card {
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 13px;
+    }
+
+    .scenario-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+
+    .scenario-note {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .scenario-save-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .scenario-save-row input { flex: 1; min-width: 0; }
+
+    .scenario-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .scenario-list { display: grid; gap: 6px; }
+
+    .scenario-row {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .scenario-meta { color: var(--text-muted); font-size: 11px; margin-bottom: 6px; }
+
+    .scenario-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .danger { background: #333; }
+
+    .mentor-header,
+    .assumptions-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .mentor-toggle,
+    .assumptions-toggle {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .mentor-body,
+    .assumptions-body { margin-top: 10px; display: none; }
+
+    .mentor-card.open .mentor-body,
+    .assumptions-card.open .assumptions-body { display: block; }
+
+    .mentor-intro { color: var(--text-secondary); font-size: 12px; margin-bottom: 8px; }
+
+    .mentor-list {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.45;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .mentor-list li { margin-bottom: 6px; }
+
+    .assumptions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .assumption-item {
+      background: var(--bg-subtle);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      line-height: 1.35;
+      font-size: 12px;
+    }
+
+    .assumption-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .assumptions-note {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .table-card {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .table-title {
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .table-note { color: var(--text-muted); font-size: 11px; font-weight: normal; }
+
+    .table-scroll { max-height: 280px; overflow: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child { text-align: left; }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-subtle);
+      z-index: 1;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    .negative { color: #dc2626; font-weight: 600; }
+    .positive { color: #16a34a; font-weight: 600; }
+
+    .site-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .site-footer p { margin: 0; }
+
+    .dragging {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.95;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 18px;
+    }
+
+    .modal {
+      background: var(--bg);
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .modal h2 {
+      font-family: var(--font-serif);
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+
+    .modal-subtitle {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .preset-grid { display: grid; gap: 8px; margin-bottom: 14px; }
+
+    .preset-btn {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+    }
+
+    .preset-btn strong { display: block; font-size: 13px; font-weight: 500; }
+    .preset-btn span { color: var(--text-muted); font-size: 12px; }
+
+    .custom-row { display: flex; gap: 8px; margin-top: 8px; }
+    .custom-row input { flex: 1; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .panel-card, .choices-row, .choices-panel, .choices-hint,
+    .events-block, .hero, .story-track, .ai-card-old-remove { display: contents; }
+
+    .side-card { display: none; }
+
+    .print-only { display: none; }
+
+    @media (max-width: 900px) {
+      .viewport-fit { height: auto; min-height: 0; }
+      .workspace { grid-template-columns: 1fr; flex: none; }
+      .choices-section { grid-template-columns: 1fr; }
+      .chart-wrap { min-height: 300px; height: 300px; flex: none; }
+      .summary-section .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .details-grid { grid-template-columns: 1fr; }
+      .assumptions-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .career-grid { flex-direction: column; }
+      .career-card { max-width: none; }
+      .summary-section .summary-grid { grid-template-columns: 1fr; }
+      .finances-bar { flex-direction: column; align-items: stretch; }
+      .toolbar-actions { margin-left: 0; }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: #111827;
+      }
+
+      .app {
+        display: none;
+      }
+
+      .print-only {
+        display: block;
+      }
+
+      .report-page {
+        padding: 24px;
+        font-family: Arial, sans-serif;
+      }
+
+      .report-header {
+        border-bottom: 2px solid #111827;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+      }
+
+      .report-header h1 {
+        font-size: 24px;
+        margin: 0 0 6px 0;
+      }
+
+      .report-subtitle {
+        color: #4b5563;
+        font-size: 13px;
+      }
+
+      .report-section {
+        margin-top: 18px;
+        break-inside: avoid;
+      }
+
+      .report-section h2 {
+        font-size: 16px;
+        margin: 0 0 8px 0;
+        border-bottom: 1px solid #d1d5db;
+        padding-bottom: 4px;
+      }
+
+      .report-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .report-metric {
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        padding: 8px;
+      }
+
+      .report-metric .label {
+        color: #6b7280;
+        font-size: 11px;
+        font-weight: normal;
+      }
+
+      .report-metric .value {
+        font-size: 16px;
+        font-weight: bold;
+        margin-top: 4px;
+      }
+
+      .report-chart {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 330px;
+        object-fit: contain;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background: white;
+      }
+
+      .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+
+      .report-table th,
+      .report-table td {
+        border: 1px solid #d1d5db;
+        padding: 5px 6px;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .report-table th:first-child,
+      .report-table td:first-child,
+      .report-table th:nth-child(2),
+      .report-table td:nth-child(2) {
+        text-align: left;
+      }
+
+      .report-table th {
+        background: #f3f4f6;
+      }
+
+      .report-warning {
+        border: 1px solid #fed7aa;
+        background: #fff7ed;
+        color: #7c2d12;
+        border-radius: 8px;
+        padding: 8px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .report-warning .risk-item {
+        padding: 6px 0;
+      }
+
+      .report-warning .risk-critical-title {
+        color: #991b1b;
+        font-weight: bold;
+      }
+
+      .report-warning .risk-warning-title {
+        color: #c2410c;
+        font-weight: bold;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="viewport-fit">
+    <header class="page-header">
+      <div class="page-header-top">
+        <img src="images/logo.png" alt="Military Life Choices" class="site-logo" />
+        <a href="https://docs.google.com/document/d/1mQGn9v75l70abemR-XwDSSrOfHHR2vNDKjzpjfsLqPM/edit?usp=sharing" class="user-guide-link" target="_blank" rel="noopener noreferrer">📖 User Guide</a>
+      </div>
+      <p>Choose your path, drag life choices onto the chart, and see how decisions shape your finances.</p>
+    </header>
+
+    <section class="setup-strip" id="step-career">
+      <div class="section-label">1 · Choose your path</div>
+      <div class="finances-bar">
+        <div class="field-group path-field">
+          <label for="careerSelect">Path</label>
+          <select id="careerSelect">
+            <option value="enlisted">Enlisted</option>
+            <option value="officer">Officer</option>
+          </select>
+        </div>
+        <div class="field-group wide">
+          <label for="monthlyIncomeInput">Monthly income</label>
+          <input id="monthlyIncomeInput" type="number" min="0" step="100" />
+        </div>
+        <div class="field-group wide">
+          <label for="baseExpensesInput">Base expenses</label>
+          <input id="baseExpensesInput" type="number" min="0" step="100" />
+        </div>
+        <div class="field-group">
+          <label for="viewSelect">View</label>
+          <select id="viewSelect">
+            <option value="5">5 years</option>
+            <option value="10" selected>10 years</option>
+            <option value="20">20 years</option>
+            <option value="40">40 years</option>
+            <option value="full">Full career</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn-ghost" id="resetBtn">Reset</button>
+          <button class="report-button" id="printReportBtn">Print</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="step-workspace">
+      <div class="workspace-main">
+        <div class="section-label">2 · Drag life choices onto the chart</div>
+        <div class="top-panel">
+          <div class="choice" data-type="college"><div class="icon">🎓</div><div class="label">College</div></div>
+          <div class="choice" data-type="house"><div class="icon">🏠</div><div class="label">House</div></div>
+          <div class="choice" data-type="car"><div class="icon">🚗</div><div class="label">Car</div></div>
+          <div class="choice" data-type="marriage"><div class="icon">💍</div><div class="label">Marriage</div></div>
+          <div class="choice" data-type="child"><div class="icon">👶</div><div class="label">Child</div></div>
+          <div class="choice" data-type="divorce"><div class="icon">⚖️</div><div class="label">Divorce</div></div>
+          <div class="choice" data-type="emergency"><div class="icon">🚑</div><div class="label">Emergency</div></div>
+          <div class="choice" data-type="militaryExit"><div class="icon">🎖️</div><div class="label">Exit</div></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-wrap">
+            <canvas id="chart"></canvas>
+            <div class="tooltip" id="tooltip"></div>
+          </div>
+          <div class="legend">
+            <span><i class="dot income"></i> Income</span>
+            <span><i class="dot base"></i> Base expenses</span>
+            <span><i class="dot choice-expense"></i> After choices</span>
+            <span><i class="dot net"></i> Monthly net cash</span>
+            <span><i class="dot portfolio"></i> Investment balance</span>
+          </div>
+          <div class="hint">Hover for amounts. Drag icons on the chart to move choices.</div>
+        </div>
+      </div>
+      <aside class="workspace-aside">
+        <div class="ai-card">
+          <div class="ai-card-fixed">
+            <div class="events-title">AI Advisor</div>
+            <div class="ai-note">Observations, risks, and a question for your mentor.</div>
+            <button class="ai-button" id="askAiMentorBtn">Ask AI Advisor</button>
+          </div>
+          <div class="ai-response-wrap" id="aiMentorResponseWrap">
+            <div class="ai-response" id="aiMentorResponse"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+    </div>
+
+    <section class="choices-section" id="choicesSection">
+      <div class="events-panel">
+        <div class="events-title">Your choices</div>
+        <div id="eventsList">None yet — drag a tile onto the chart.</div>
+      </div>
+      <div class="scenario-panel">
+        <div class="scenario-title">Saved Scenarios</div>
+        <div class="scenario-note">Save your current path and choices. Stored in this browser only.</div>
+        <div class="scenario-save-row">
+          <input id="scenarioNameInput" type="text" placeholder="e.g. Enlisted with college at 22" />
+          <button class="scenario-btn" id="saveScenarioBtn">Save</button>
+        </div>
+        <div class="scenario-list" id="savedScenariosList">No saved scenarios yet.</div>
+      </div>
+    </section>
+
+    <section class="alerts-section" id="alertsSection" aria-live="polite">
+      <div class="warning" id="warningBox"></div>
+    </section>
+
+    <section class="story-section summary-section" id="step-summary">
+      <div class="section-head">
+        <h2>Your numbers</h2>
+        <p>Key figures from this scenario.</p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card highlight">
+          <div class="small" id="netWorthSummaryLabel">Projected investment balance</div>
+          <div class="big" id="netWorthSummary">$0</div>
+        </div>
+        <div class="summary-card">
+          <div class="small" id="incomeStartLabel">Starting income</div>
+          <div class="big" id="incomeStartSummary">$0</div>
+        </div>
+        <div class="summary-card">
+          <div class="small">Base expenses</div>
+          <div class="big" id="baseSummary">$0</div>
+        </div>
+        <div class="summary-card">
+          <div class="small">Military exit status</div>
+          <div class="big" id="retirementStatusSummary">Not selected</div>
+        </div>
+        <div class="summary-card">
+          <div class="small">Estimated military pension</div>
+          <div class="big" id="pensionSummary">None</div>
+        </div>
+        <div class="summary-card">
+          <div class="small" id="choiceSummaryLabel">Choice expenses</div>
+          <div class="big" id="choiceSummary">$0</div>
+        </div>
+        <div class="summary-card">
+          <div class="small" id="netSummaryLabel">Net cash</div>
+          <div class="big" id="netSummary">$0</div>
+        </div>
+        <div class="summary-card">
+          <div class="small">Lifetime income</div>
+          <div class="big" id="lifetimeIncomeSummary">$0</div>
+        </div>
+        <div class="summary-card">
+          <div class="small">Lifetime expenses</div>
+          <div class="big" id="lifetimeExpensesSummary">$0</div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <div class="mentor-card open" id="mentorPanel">
+          <div class="mentor-header" id="mentorHeader">
+            <span>Mentor Discussion Questions</span>
+            <span class="mentor-toggle" id="mentorToggle">hide</span>
+          </div>
+          <div class="mentor-body">
+            <div class="mentor-intro">Turn the graph into a conversation about tradeoffs, timing, and better choices.</div>
+            <ol class="mentor-list" id="mentorQuestionsList"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="assumptions-card" id="assumptionsPanel" style="margin-top:18px;">
+        <div class="assumptions-header" id="assumptionsHeader">
+          <span>Model Assumptions</span>
+          <span class="assumptions-toggle" id="assumptionsToggle">show</span>
+        </div>
+        <div class="assumptions-body">
+          <div class="assumptions-grid" id="assumptionsGrid"></div>
+          <div class="assumptions-note">
+            Simplified for education and discussion — not financial advice or exact military compensation estimates.
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card" style="margin-top:18px;">
+        <div class="table-title">
+          <span>Annual Snapshot</span>
+          <span class="table-note">Income, expenses, net cash, and projected investment balance</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Age</th>
+                <th>Annual Income</th>
+                <th>Annual Expenses</th>
+                <th>Annual Net</th>
+                <th>Investment Growth</th>
+                <th>Projected Investment Balance</th>
+              </tr>
+            </thead>
+            <tbody id="annualTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 2026 Neha Hariharaprasad. Developed to help service members and military families explore the long-term financial impact of life decisions.</p>
+    </footer>
+
+    <div class="side-card" aria-hidden="true" style="display:none;"></div>
+  </div>
+
+  <div class="print-only" id="printReportContainer"></div>
+
+  <div class="modal-backdrop" id="costModal">
+    <div class="modal">
+      <h2 id="modalTitle">Choose Cost</h2>
+      <div class="modal-subtitle" id="modalSubtitle"></div>
+
+      <div class="preset-grid" id="presetGrid"></div>
+
+      <div id="customCostSection">
+        <strong>Custom monthly cost</strong>
+        <div class="custom-row">
+          <input id="customCostInput" type="number" min="0" placeholder="Enter monthly cost" />
+          <button id="customCostBtn">Use Custom</button>
+        </div>
+      </div>
+
+      <div id="spouseIncomeSection" style="display:none; margin-top:14px;">
+        <strong>Optional spouse monthly income</strong>
+        <div class="modal-subtitle" style="margin-top:4px; margin-bottom:8px;">
+          If your spouse works, enter their monthly income. It will be added starting at the marriage age.
+        </div>
+        <div class="custom-row">
+          <input id="spouseIncomeInput" type="number" min="0" step="100" placeholder="Example: 3000" />
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary" id="cancelModalBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const START_AGE = 18;
+    const FULL_END_AGE = 62;
+
+    const careerStartAges = {
+      enlisted: 18,
+      officer: 22
+    };
+    const INVESTMENT_RETURN = 0.08;
+    const MILITARY_RETIREMENT_YEARS = 20;
+    const BRS_PENSION_MULTIPLIER = 0.40;
+
+    const baselineExpensesByCareer = {
+      enlisted: 1000,
+      officer: 2000
+    };
+
+    const incomePaths = {
+      enlisted: {
+        label: "Enlisted",
+        startIncome: 2400,
+        yearlyGrowthUntil35: 180,
+        yearlyGrowthAfter35: 80
+      },
+      officer: {
+        label: "Officer",
+        startIncome: 4800,
+        yearlyGrowthUntil35: 250,
+        yearlyGrowthAfter35: 100
+      }
+    };
+
+    const choiceData = {
+      college: {
+        label: "College",
+        icon: "🎓",
+        defaultDurationYears: 4,
+        durationLabel: "4 years",
+        presets: [
+          { name: "Community college", description: "Lower monthly school cost", monthlyCost: 200 },
+          { name: "State school", description: "Medium monthly school cost", monthlyCost: 600 },
+          { name: "Private school", description: "High monthly school cost", monthlyCost: 1500 }
+        ]
+      },
+      house: {
+        label: "House",
+        icon: "🏠",
+        presets: [
+          { name: "Starter home", description: "Smaller / lower-cost home", monthlyCost: 1200 },
+          { name: "Average home", description: "Normal home payment", monthlyCost: 1800 },
+          { name: "Large home", description: "Bigger or nicer home", monthlyCost: 2800 }
+        ]
+      },
+      car: {
+        label: "Car",
+        icon: "🚗",
+        defaultDurationYears: 5,
+        durationLabel: "5 years",
+        presets: [
+          { name: "Used car", description: "Lower payment", monthlyCost: 300 },
+          { name: "New car", description: "Normal payment", monthlyCost: 600 },
+          { name: "Luxury car", description: "High payment", monthlyCost: 1000 }
+        ]
+      },
+      marriage: {
+        label: "Marriage",
+        icon: "💍",
+        presets: [
+          { name: "Small lifestyle increase", description: "Very careful spending", monthlyCost: 300 },
+          { name: "Average lifestyle increase", description: "Normal added cost", monthlyCost: 700 },
+          { name: "Expensive lifestyle", description: "Higher shared lifestyle", monthlyCost: 1500 }
+        ]
+      },
+      child: {
+        label: "Child",
+        icon: "👶",
+        defaultDurationYears: 18,
+        durationLabel: "18 years",
+        presets: [
+          { name: "Low cost", description: "Family support / lower spending", monthlyCost: 500 },
+          { name: "Average cost", description: "Normal monthly child cost", monthlyCost: 900 },
+          { name: "High cost", description: "Childcare and higher expenses", monthlyCost: 1500 }
+        ]
+      },
+      divorce: {
+        label: "Divorce",
+        icon: "⚖️",
+        presets: [
+          { name: "Low cost", description: "Limited ongoing cost", monthlyCost: 500 },
+          { name: "Average cost", description: "Ongoing legal / support cost", monthlyCost: 1200 },
+          { name: "High cost", description: "Heavy ongoing cost", monthlyCost: 2500 }
+        ]
+      },
+      emergency: {
+        label: "Emergency",
+        icon: "🚑",
+        defaultDurationYears: 1,
+        durationLabel: "1 year",
+        presets: [
+          { name: "Small emergency", description: "Minor repair or medical bill", monthlyCost: 300 },
+          { name: "Medium emergency", description: "Bigger unexpected expense", monthlyCost: 800 },
+          { name: "Major emergency", description: "Large ongoing emergency cost", monthlyCost: 2000 }
+        ]
+      },
+      militaryExit: {
+        label: "Military Separation / Retirement",
+        icon: "🎖️",
+        presets: [
+          { name: "Apply Military Exit", description: "Use this selected age to show service length and retirement benefits", monthlyCost: 0 }
+        ]
+      }
+    };
+
+    let careerPath = "enlisted";
+    let customStartIncome = incomePaths.enlisted.startIncome;
+    let customBaseExpenses = baselineExpensesByCareer.enlisted;
+    let viewMode = "10";
+    let choices = [];
+    let pendingChoice = null;
+    let lastData = [];
+    let lastChart = null;
+
+    const canvas = document.getElementById("chart");
+    const ctx = canvas.getContext("2d");
+
+    const careerSelect = document.getElementById("careerSelect");
+    const monthlyIncomeInput = document.getElementById("monthlyIncomeInput");
+    const baseExpensesInput = document.getElementById("baseExpensesInput");
+    const viewSelect = document.getElementById("viewSelect");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const incomeStartLabel = document.getElementById("incomeStartLabel");
+    const incomeStartSummary = document.getElementById("incomeStartSummary");
+    const baseSummary = document.getElementById("baseSummary");
+    const retirementStatusSummary = document.getElementById("retirementStatusSummary");
+    const pensionSummary = document.getElementById("pensionSummary");
+    const choiceSummary = document.getElementById("choiceSummary");
+    const netSummary = document.getElementById("netSummary");
+    const choiceSummaryLabel = document.getElementById("choiceSummaryLabel");
+    const netSummaryLabel = document.getElementById("netSummaryLabel");
+    const netWorthSummary = document.getElementById("netWorthSummary");
+    const netWorthSummaryLabel = document.getElementById("netWorthSummaryLabel");
+    const lifetimeIncomeSummary = document.getElementById("lifetimeIncomeSummary");
+    const lifetimeExpensesSummary = document.getElementById("lifetimeExpensesSummary");
+    const annualTableBody = document.getElementById("annualTableBody");
+    const eventsList = document.getElementById("eventsList");
+    const warningBox = document.getElementById("warningBox");
+    const alertsSection = document.getElementById("alertsSection");
+    const assumptionsPanel = document.getElementById("assumptionsPanel");
+    const assumptionsHeader = document.getElementById("assumptionsHeader");
+    const assumptionsToggle = document.getElementById("assumptionsToggle");
+    const assumptionsGrid = document.getElementById("assumptionsGrid");
+    const mentorPanel = document.getElementById("mentorPanel");
+    const mentorHeader = document.getElementById("mentorHeader");
+    const mentorToggle = document.getElementById("mentorToggle");
+    const mentorQuestionsList = document.getElementById("mentorQuestionsList");
+    const tooltip = document.getElementById("tooltip");
+
+    const costModal = document.getElementById("costModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const presetGrid = document.getElementById("presetGrid");
+    const customCostInput = document.getElementById("customCostInput");
+    const customCostSection = document.getElementById("customCostSection");
+    const spouseIncomeSection = document.getElementById("spouseIncomeSection");
+    const spouseIncomeInput = document.getElementById("spouseIncomeInput");
+    const customCostBtn = document.getElementById("customCostBtn");
+    const cancelModalBtn = document.getElementById("cancelModalBtn");
+    const scenarioNameInput = document.getElementById("scenarioNameInput");
+    const saveScenarioBtn = document.getElementById("saveScenarioBtn");
+    const savedScenariosList = document.getElementById("savedScenariosList");
+    const printReportBtn = document.getElementById("printReportBtn");
+    const printReportContainer = document.getElementById("printReportContainer");
+    const askAiMentorBtn = document.getElementById("askAiMentorBtn");
+    const aiMentorResponse = document.getElementById("aiMentorResponse");
+    const aiMentorResponseWrap = document.getElementById("aiMentorResponseWrap");
+    const SCENARIO_STORAGE_KEY = "lifeChoicesSavedScenariosV1";
+
+    function selectCareer(path) {
+      if (!incomePaths[path]) return;
+      careerPath = path;
+      careerSelect.value = path;
+      customStartIncome = incomePaths[careerPath].startIncome;
+      customBaseExpenses = baselineExpensesByCareer[careerPath];
+      monthlyIncomeInput.value = customStartIncome;
+      baseExpensesInput.value = customBaseExpenses;
+      draw();
+    }
+
+    function money(value) {
+      return "$" + Math.round(value).toLocaleString();
+    }
+
+    function getCareerStartAge() {
+      return careerStartAges[careerPath] || START_AGE;
+    }
+
+    function getViewEndAge() {
+      if (viewMode === "full") return FULL_END_AGE;
+      return Math.min(FULL_END_AGE, getCareerStartAge() + Number(viewMode));
+    }
+
+    function getBaselineExpenses() {
+      return customBaseExpenses;
+    }
+
+    function getSpouseIncomeAtAge(age) {
+      const activeMarriageSpouseIncomes = [];
+
+      const relationshipEvents = choices
+        .map((choice, index) => ({ ...choice, originalIndex: index }))
+        .filter(choice =>
+          choice.age <= age &&
+          (choice.type === "marriage" || choice.type === "divorce")
+        )
+        .sort((a, b) => {
+          if (a.age !== b.age) return a.age - b.age;
+          return a.originalIndex - b.originalIndex;
+        });
+
+      relationshipEvents.forEach(choice => {
+        if (choice.type === "marriage") {
+          activeMarriageSpouseIncomes.push(choice.spouseIncome || 0);
+        }
+
+        if (choice.type === "divorce") {
+          activeMarriageSpouseIncomes.pop();
+        }
+      });
+
+      return activeMarriageSpouseIncomes.reduce((sum, income) => sum + income, 0);
+    }
+
+    function getMilitaryExitChoice() {
+      return choices
+        .filter(choice => choice.type === "militaryExit")
+        .slice()
+        .sort((a, b) => a.age - b.age)[0] || null;
+    }
+
+    function getYearsServedAtExit(exitChoice) {
+      if (!exitChoice) return 0;
+      return Math.max(0, exitChoice.age - getCareerStartAge());
+    }
+
+    function getMilitaryExitReason(exitChoice) {
+      if (!exitChoice) return "regular";
+      return exitChoice.exitReason || "regular";
+    }
+
+    function getMilitaryExitReasonLabel(exitChoice) {
+      const reason = getMilitaryExitReason(exitChoice);
+      if (reason === "medical") return "Medical retirement / disability retirement";
+      if (reason === "retirement") return "Regular retirement";
+      return "Regular separation";
+    }
+
+    function getBaseCareerIncomeAtAge(age) {
+      const path = incomePaths[careerPath];
+      const startIncome = customStartIncome;
+      const careerStartAge = getCareerStartAge();
+
+      if (age < careerStartAge) {
+        return 0;
+      }
+
+      if (age <= 35) {
+        return startIncome + ((age - careerStartAge) * path.yearlyGrowthUntil35);
+      }
+
+      const incomeAt35 = startIncome + ((35 - careerStartAge) * path.yearlyGrowthUntil35);
+      return incomeAt35 + ((age - 35) * path.yearlyGrowthAfter35);
+    }
+
+    function getEstimatedPensionAtExit(exitChoice) {
+      if (!exitChoice) return 0;
+
+      const yearsServed = getYearsServedAtExit(exitChoice);
+      if (yearsServed < MILITARY_RETIREMENT_YEARS) return 0;
+
+      return getBaseCareerIncomeAtAge(exitChoice.age) * BRS_PENSION_MULTIPLIER;
+    }
+
+    function getMilitaryExitStatusText() {
+      const exitChoice = getMilitaryExitChoice();
+      if (!exitChoice) return "Not selected";
+
+      const yearsServed = getYearsServedAtExit(exitChoice);
+      const reason = getMilitaryExitReason(exitChoice);
+
+      if (reason === "medical" && yearsServed < MILITARY_RETIREMENT_YEARS) {
+        return "Medical retire at " + yearsServed + " yrs";
+      }
+
+      if (yearsServed < MILITARY_RETIREMENT_YEARS) {
+        return "Separates at " + yearsServed + " yrs";
+      }
+
+      return "Retires at " + yearsServed + " yrs";
+    }
+
+    function getMilitaryExitDetailText(exitChoice = getMilitaryExitChoice()) {
+      if (!exitChoice) return "No military exit age has been selected.";
+
+      const yearsServed = getYearsServedAtExit(exitChoice);
+      const reason = getMilitaryExitReason(exitChoice);
+
+      if (reason === "medical" && yearsServed < MILITARY_RETIREMENT_YEARS) {
+        return "You have completed " + yearsServed + " years of military service. This is marked as medical retirement / disability retirement. Active-duty income ends. Retiree medical benefits may begin if placed on the disability retired list. Disability retirement pay and possible VA benefits may exist, but are not calculated here.";
+      }
+
+      if (yearsServed < MILITARY_RETIREMENT_YEARS) {
+        return "You have completed " + yearsServed + " years of military service. Your active-duty income ends. Because you separated before 20 years, no military pension or retiree medical benefits begin.";
+      }
+
+      return "You have completed " + yearsServed + " years of military service. Your active-duty income ends. Your estimated military pension and retiree medical benefits begin.";
+    }
+
+    function getPensionSummaryText(exitChoice = getMilitaryExitChoice()) {
+      if (!exitChoice) return "None";
+      if (getMilitaryExitReason(exitChoice) === "medical" && getYearsServedAtExit(exitChoice) < MILITARY_RETIREMENT_YEARS) return "Not calculated";
+      const estimatedPension = getEstimatedPensionAtExit(exitChoice);
+      return estimatedPension > 0 ? money(estimatedPension) + "/mo" : "None";
+    }
+
+    function getMilitaryExitCostText(exitChoice) {
+      if (getMilitaryExitReason(exitChoice) === "medical" && getYearsServedAtExit(exitChoice) < MILITARY_RETIREMENT_YEARS) {
+        return "Disability retirement pay not calculated";
+      }
+
+      return getYearsServedAtExit(exitChoice) < MILITARY_RETIREMENT_YEARS
+        ? "No military pension"
+        : "Estimated pension: " + money(getEstimatedPensionAtExit(exitChoice)) + "/mo";
+    }
+
+    function getIncomeAtAge(age) {
+      const exitChoice = getMilitaryExitChoice();
+      let personalIncome = getBaseCareerIncomeAtAge(age);
+
+      if (exitChoice && age >= exitChoice.age) {
+        personalIncome = getEstimatedPensionAtExit(exitChoice);
+      }
+
+      return personalIncome + getSpouseIncomeAtAge(age);
+    }
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio;
+      canvas.height = rect.height * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      draw();
+    }
+
+    function ageToX(age, left, width) {
+      const startAge = getCareerStartAge();
+      const endAge = getViewEndAge();
+      return left + ((age - startAge) / (endAge - startAge)) * width;
+    }
+
+    function xToAge(x, left, width) {
+      const startAge = getCareerStartAge();
+      const endAge = getViewEndAge();
+      const pct = (x - left) / width;
+      const age = startAge + pct * (endAge - startAge);
+      return Math.max(startAge, Math.min(endAge, Math.round(age)));
+    }
+
+    function getChoiceDurationYears(type) {
+      return choiceData[type]?.defaultDurationYears || null;
+    }
+
+    function isChoiceActiveAtAge(choice, age) {
+      if (age < choice.age) return false;
+
+      if (!choice.durationYears) return true;
+
+      return age < choice.age + choice.durationYears;
+    }
+
+    function getChoiceEndAge(choice) {
+      if (!choice.durationYears) return null;
+      return choice.age + choice.durationYears;
+    }
+
+    function getChoiceExpensesAtAge(age) {
+      return choices
+        .filter(choice => isChoiceActiveAtAge(choice, age))
+        .reduce((sum, choice) => sum + choice.monthlyCost, 0);
+    }
+
+    function getData() {
+      const data = [];
+      const endAge = getViewEndAge();
+      let projectedNetWorth = 0;
+      let lifetimeIncome = 0;
+      let lifetimeExpenses = 0;
+
+      for (let age = getCareerStartAge(); age <= endAge; age++) {
+        const income = getIncomeAtAge(age);
+        const baselineExpenses = getBaselineExpenses();
+        const choiceExpenses = getChoiceExpensesAtAge(age);
+        const afterChoiceExpenses = baselineExpenses + choiceExpenses;
+        const netCash = income - afterChoiceExpenses;
+
+        const annualIncome = income * 12;
+        const annualExpenses = afterChoiceExpenses * 12;
+        const annualNetCash = netCash * 12;
+        const investmentGrowth = projectedNetWorth > 0 ? projectedNetWorth * INVESTMENT_RETURN : 0;
+
+        projectedNetWorth = projectedNetWorth + investmentGrowth + annualNetCash;
+        lifetimeIncome += annualIncome;
+        lifetimeExpenses += annualExpenses;
+
+        data.push({
+          age,
+          income,
+          baselineExpenses,
+          afterChoiceExpenses,
+          choiceExpenses,
+          netCash,
+          annualIncome,
+          annualExpenses,
+          annualNetCash,
+          investmentGrowth,
+          projectedNetWorth,
+          lifetimeIncome,
+          lifetimeExpenses
+        });
+      }
+
+      return data;
+    }
+
+    function getYBounds(data) {
+      const values = [];
+
+      data.forEach(row => {
+        values.push(row.income, row.baselineExpenses, row.afterChoiceExpenses, row.netCash);
+      });
+
+      const minValue = Math.min(...values);
+      const maxValue = Math.max(...values);
+
+      const minY = minValue < 0 ? Math.floor((minValue - 500) / 1000) * 1000 : 0;
+      const maxY = Math.ceil((maxValue + 1000) / 1000) * 1000;
+
+      return { minY, maxY };
+    }
+
+    function getNetWorthBounds(data) {
+      const values = data.map(row => row.projectedNetWorth);
+      values.push(0);
+
+      const minValue = Math.min(...values);
+      const maxValue = Math.max(...values);
+      const padding = Math.max(1000, (maxValue - minValue) * 0.12);
+
+      const minY = minValue < 0 ? Math.floor((minValue - padding) / 10000) * 10000 : 0;
+      const maxY = Math.ceil((maxValue + padding) / 10000) * 10000 || 10000;
+
+      return { minY, maxY };
+    }
+
+    function drawLine(data, key, color, chart) {
+      ctx.beginPath();
+
+      data.forEach((point, index) => {
+        const x = ageToX(point.age, chart.left, chart.width);
+        const y = chart.bottom - ((point[key] - chart.minY) / (chart.maxY - chart.minY)) * chart.height;
+
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+
+
+    function drawNetWorthLine(data, chart) {
+      ctx.beginPath();
+
+      data.forEach((point, index) => {
+        const x = ageToX(point.age, chart.left, chart.width);
+        const y = chart.bottom - ((point.projectedNetWorth - chart.netWorthMinY) / (chart.netWorthMaxY - chart.netWorthMinY)) * chart.height;
+
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+
+      ctx.strokeStyle = "#7c3aed";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    const INVESTMENT_COLOR = "#7c3aed";
+
+    function drawNetWorthAxis(chart) {
+      const steps = 4;
+
+      for (let i = 0; i <= steps; i++) {
+        const value = chart.netWorthMinY + ((chart.netWorthMaxY - chart.netWorthMinY) / steps) * i;
+        const y = chart.bottom - ((value - chart.netWorthMinY) / (chart.netWorthMaxY - chart.netWorthMinY)) * chart.height;
+
+        ctx.fillStyle = INVESTMENT_COLOR;
+        ctx.font = "12px Arial";
+        ctx.fillText(money(value), chart.right + 8, y + 4);
+      }
+
+      ctx.fillStyle = INVESTMENT_COLOR;
+      ctx.font = "12px Arial";
+      ctx.fillText("Investment Balance", chart.right + 8, ICON_BAND_TOP - 6);
+    }
+
+    function drawAgeTicks(chart) {
+      const startAge = getCareerStartAge();
+      const endAge = getViewEndAge();
+      const span = endAge - startAge;
+      let ticks;
+
+      if (span <= 5) ticks = [startAge, startAge + 1, startAge + 2, startAge + 3, startAge + 4, endAge];
+      else if (span <= 10) ticks = [startAge, startAge + 2, startAge + 4, startAge + 6, startAge + 8, endAge];
+      else if (span <= 20) ticks = [startAge, startAge + 5, startAge + 10, startAge + 15, endAge];
+      else ticks = [startAge, 30, 40, 50, endAge];
+
+      ticks = [...new Set(ticks)].filter(age => age >= startAge && age <= endAge);
+
+      ticks.forEach(age => {
+        const x = ageToX(age, chart.left, chart.width);
+        ctx.fillStyle = "#4b5563";
+        ctx.font = "14px Arial";
+        ctx.fillText(age, x - 8, chart.bottom + 28);
+      });
+    }
+
+
+    const ICON_BAND_TOP = 22;
+    const ICON_BAND_HEIGHT = 50;
+
+    function drawIconBand(chart) {
+      ctx.fillStyle = "#fafafa";
+      ctx.fillRect(chart.left, ICON_BAND_TOP, chart.width, ICON_BAND_HEIGHT);
+
+      ctx.strokeStyle = "#ececec";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(chart.left, chart.top);
+      ctx.lineTo(chart.right, chart.top);
+      ctx.stroke();
+    }
+
+    function drawChoiceIcons(chart) {
+      const iconCenterY = ICON_BAND_TOP + ICON_BAND_HEIGHT / 2;
+
+      choices
+        .filter(choice => choice.age <= getViewEndAge())
+        .forEach(choice => {
+          const x = ageToX(choice.age, chart.left, chart.width);
+
+          ctx.font = "22px Arial";
+          ctx.fillStyle = "#111827";
+          ctx.fillText(choice.icon, x - 11, iconCenterY + 6);
+
+          ctx.font = "11px Arial";
+          ctx.fillText(String(choice.age), x - 6, iconCenterY + 22);
+        });
+    }
+    function drawAxisLabels(chart) {
+      ctx.save();
+
+      ctx.fillStyle = "#4b5563";
+      ctx.font = "13px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("Age (Years)", chart.left + chart.width / 2, chart.bottom + 52);
+
+      ctx.textAlign = "left";
+      ctx.fillText("Monthly Amount", 8, ICON_BAND_TOP - 6);
+
+      ctx.restore();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+    }
+
+    function draw() {
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const data = getData();
+      const bounds = getYBounds(data);
+      const netWorthBounds = getNetWorthBounds(data);
+
+      const chart = {
+        left: 72,
+        right: w - 140,
+        top: ICON_BAND_TOP + ICON_BAND_HEIGHT,
+        bottom: h - 68,
+        minY: bounds.minY,
+        maxY: bounds.maxY,
+        netWorthMinY: netWorthBounds.minY,
+        netWorthMaxY: netWorthBounds.maxY
+      };
+
+      chart.width = chart.right - chart.left;
+      chart.height = chart.bottom - chart.top;
+
+      lastData = data;
+      lastChart = chart;
+
+      drawIconBand(chart);
+
+      ctx.strokeStyle = "#e5e7eb";
+      ctx.lineWidth = 1;
+
+      const step = chart.maxY > 10000 ? 2000 : 1000;
+
+      for (let yValue = chart.minY; yValue <= chart.maxY; yValue += step) {
+        const y = chart.bottom - ((yValue - chart.minY) / (chart.maxY - chart.minY)) * chart.height;
+
+        ctx.beginPath();
+        ctx.moveTo(chart.left, y);
+        ctx.lineTo(chart.right, y);
+        ctx.stroke();
+
+        ctx.fillStyle = yValue < 0 ? "#dc2626" : "#6b7280";
+        ctx.font = "12px Arial";
+        ctx.fillText(money(yValue), 8, y + 4);
+      }
+
+      drawNetWorthAxis(chart);
+
+      ctx.strokeStyle = "#111827";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(chart.left, chart.bottom);
+      ctx.lineTo(chart.right, chart.bottom);
+      ctx.stroke();
+
+      drawAgeTicks(chart);
+      drawAxisLabels(chart);
+
+      drawLine(data, "income", "#16a34a", chart);
+      drawLine(data, "baselineExpenses", "#6b7280", chart);
+      drawLine(data, "afterChoiceExpenses", "#f97316", chart);
+      drawLine(data, "netCash", "#2563eb", chart);
+      drawNetWorthLine(data, chart);
+      drawChoiceIcons(chart);
+
+      updateSummary(data);
+    }
+
+    function getRiskInfo(data) {
+      const firstAnnualDeficit = data.find(row => row.annualNetCash < 0);
+      const firstNegativeBalance = data.find(row => row.projectedNetWorth < 0);
+
+      const militaryExitChoice = getMilitaryExitChoice();
+      const pre20MilitaryExit = militaryExitChoice && getYearsServedAtExit(militaryExitChoice) < MILITARY_RETIREMENT_YEARS;
+
+      return {
+        firstAnnualDeficit,
+        firstNegativeBalance,
+        militaryExitChoice,
+        pre20MilitaryExit
+      };
+    }
+
+    function buildRiskWarningHtml(data) {
+      const { firstAnnualDeficit, firstNegativeBalance, militaryExitChoice, pre20MilitaryExit } = getRiskInfo(data);
+
+      if (!firstAnnualDeficit && !firstNegativeBalance && !pre20MilitaryExit) {
+        return "";
+      }
+
+      const parts = [];
+
+      if (firstNegativeBalance) {
+        parts.push(`
+          <div class="risk-item">
+            <div class="risk-icon">🚨</div>
+            <div>
+              <div class="risk-title">CRITICAL: Investment balance becomes negative at age ${firstNegativeBalance.age}.</div>
+              <div class="risk-detail">
+                At this point, the projected investment balance is ${money(firstNegativeBalance.projectedNetWorth)}.
+                This means accumulated savings/investments have been depleted and the plan would require borrowing or major changes to income, expenses, or choices.
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (firstAnnualDeficit) {
+        parts.push(`
+          <div class="risk-item">
+            <div class="risk-icon">⚠️</div>
+            <div>
+              <div class="risk-title">WARNING: Annual cashflow deficit starts at age ${firstAnnualDeficit.age}.</div>
+              <div class="risk-detail">
+                The shortfall that year is ${money(Math.abs(firstAnnualDeficit.annualNetCash))}.
+                This does not automatically mean financial failure, but it must be covered by borrowing, reducing expenses, extra income, or drawing from accumulated savings/investments.
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (pre20MilitaryExit) {
+        parts.push(`
+          <div class="risk-item">
+            <div class="risk-icon">🎖️</div>
+            <div>
+              <div class="risk-title">MILITARY EXIT: Before 20 years of service.</div>
+              <div class="risk-detail">
+                ${getMilitaryExitDetailText(militaryExitChoice)}
+              </div>
+            </div>
+          </div>
+        `);
+      }
+
+      return parts.join("");
+    }
+
+    function buildReportRiskWarningHtml(data) {
+      const { firstAnnualDeficit, firstNegativeBalance, militaryExitChoice, pre20MilitaryExit } = getRiskInfo(data);
+
+      if (!firstAnnualDeficit && !firstNegativeBalance && !pre20MilitaryExit) {
+        return "No annual cashflow deficit, negative investment balance, or pre-20-year military exit warning in the selected view.";
+      }
+
+      const parts = [];
+
+      if (firstNegativeBalance) {
+        parts.push(`
+          <div class="risk-item">
+            <div class="risk-icon">🚨</div>
+            <div>
+              <div class="risk-critical-title">CRITICAL: Investment balance becomes negative at age ${firstNegativeBalance.age}.</div>
+              <div>At this point, the projected investment balance is ${escapeHtml(money(firstNegativeBalance.projectedNetWorth))}. This means accumulated savings/investments have been depleted and the plan would require borrowing or major changes.</div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (firstAnnualDeficit) {
+        parts.push(`
+          <div class="risk-item">
+            <div class="risk-icon">⚠️</div>
+            <div>
+              <div class="risk-warning-title">WARNING: Annual cashflow deficit starts at age ${firstAnnualDeficit.age}.</div>
+              <div>The shortfall that year is ${escapeHtml(money(Math.abs(firstAnnualDeficit.annualNetCash)))}. This must be covered by borrowing, reducing expenses, extra income, or drawing from accumulated savings/investments.</div>
+            </div>
+          </div>
+        `);
+      }
+
+      if (pre20MilitaryExit) {
+        parts.push(`
+          <div class="risk-item">
+            <div class="risk-icon">🎖️</div>
+            <div>
+              <div class="risk-warning-title">MILITARY EXIT: Before 20 years of service.</div>
+              <div>${escapeHtml(getMilitaryExitDetailText(militaryExitChoice))}</div>
+            </div>
+          </div>
+        `);
+      }
+
+      return parts.join("");
+    }
+
+
+    function getDurationSummary() {
+      const durationItems = Object.values(choiceData)
+        .filter(item => item.defaultDurationYears)
+        .map(item => item.label + ": " + item.defaultDurationYears + " year" + (item.defaultDurationYears === 1 ? "" : "s"));
+
+      return durationItems.join("; ");
+    }
+
+    function buildAssumptionsItems() {
+      const path = incomePaths[careerPath];
+
+      return [
+        {
+          title: "Career income path",
+          text: path.label + " starts at age " + getCareerStartAge() + " with " + money(customStartIncome) + "/mo, then grows by " + money(path.yearlyGrowthUntil35) + "/mo each year until age 35 and " + money(path.yearlyGrowthAfter35) + "/mo each year after age 35."
+        },
+        {
+          title: "Base expenses",
+          text: "Base monthly expenses are set to " + money(customBaseExpenses) + "/mo and stay constant unless edited by the user."
+        },
+        {
+          title: "Life choice costs",
+          text: "Each dropped choice adds its monthly cost starting at the selected age. Some choices have fixed durations; others continue until removed or changed."
+        },
+        {
+          title: "Default durations",
+          text: getDurationSummary() + ". House, marriage, and divorce costs are treated as ongoing."
+        },
+        {
+          title: "Spouse income",
+          text: "Spouse income, if entered during marriage, is added from the marriage age and removed by a later divorce choice."
+        },
+        {
+          title: "Investment balance",
+          text: "Positive annual cashflow is assumed to be invested at " + Math.round(INVESTMENT_RETURN * 100) + "% per year. Negative annual cashflow reduces the projected investment balance."
+        },
+        {
+          title: "Military exit",
+          text: "Years of service are counted from the selected career start age: enlisted starts at age 18 and officer starts at age 22. Before 20 years, the user can choose regular separation or medical retirement / disability retirement. At 20+ years, the app shows regular military retirement: active-duty income ends and a simplified pension equal to " + Math.round(BRS_PENSION_MULTIPLIER * 100) + "% of final monthly income begins along with retiree medical benefits. Possible VA benefits may exist, but are not shown here."
+        },
+        {
+          title: "Not full net worth",
+          text: "The investment balance does not include home equity, car value, pension value, Social Security, taxes, inflation, debt interest, or investment volatility."
+        },
+        {
+          title: "Educational purpose",
+          text: "This model is meant to support mentoring conversations and what-if planning, not to replace personalized financial advice."
+        }
+      ];
+    }
+
+    function buildAssumptionsHtml() {
+      return buildAssumptionsItems().map(item => `
+        <div class="assumption-item">
+          <strong>${escapeHtml(item.title)}</strong>
+          <div>${escapeHtml(item.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    function updateAssumptionsPanel() {
+      assumptionsGrid.innerHTML = buildAssumptionsHtml();
+    }
+
+    function getLargestChoiceByMonthlyCost() {
+      if (!choices.length) return null;
+
+      return choices
+        .slice()
+        .sort((a, b) => b.monthlyCost - a.monthlyCost)[0];
+    }
+
+    function buildMentorQuestions(data) {
+      const endAge = getViewEndAge();
+      const finalRow = data[data.length - 1];
+      const riskInfo = getRiskInfo(data);
+      const biggestChoice = getLargestChoiceByMonthlyCost();
+      const questions = [];
+
+      questions.push(
+        "What life choice or spending decision seems to create the biggest change in cashflow, and why?"
+      );
+
+      if (biggestChoice) {
+        questions.push(
+          "The largest monthly choice cost is " + biggestChoice.label + " at age " + biggestChoice.age + " (" + money(biggestChoice.monthlyCost) + "/mo). What would happen if this cost were reduced, delayed, or planned for earlier?"
+        );
+      } else {
+        questions.push(
+          "Before adding life choices, does the starting income and base expense assumption feel realistic for the person being mentored?"
+        );
+      }
+
+      if (riskInfo.firstAnnualDeficit) {
+        questions.push(
+          "Annual cashflow becomes negative at age " + riskInfo.firstAnnualDeficit.age + ". What could the person change before that age: lower expenses, increase income, delay a choice, or build more savings?"
+        );
+      } else {
+        questions.push(
+          "There is no annual cashflow deficit in this view. What habits would help protect that positive cashflow over time?"
+        );
+      }
+
+      if (riskInfo.firstNegativeBalance) {
+        questions.push(
+          "The investment balance becomes negative at age " + riskInfo.firstNegativeBalance.age + ". What emergency plan or decision change could prevent savings from being fully depleted?"
+        );
+      } else {
+        questions.push(
+          "The investment balance does not go negative in this view. What is one realistic emergency or major life event that could still put the plan under pressure?"
+        );
+      }
+
+      const militaryExitChoice = getMilitaryExitChoice();
+      if (militaryExitChoice) {
+        questions.push(
+          getMilitaryExitDetailText(militaryExitChoice) + " How does this change the long-term plan compared with staying to 20 years?"
+        );
+      } else {
+        questions.push(
+          "What would change if the person left the military before 20 years versus staying long enough to earn retirement benefits?"
+        );
+      }
+
+      questions.push(
+        "At age " + endAge + ", the projected investment balance is " + money(finalRow.projectedNetWorth) + ". Does this outcome support the person's long-term goals, or should the scenario be adjusted?"
+      );
+
+      questions.push(
+        "Which single change would improve the scenario the most while still feeling realistic for a military family?"
+      );
+
+      return questions;
+    }
+
+    function buildMentorQuestionsHtml(data, forPrint = false) {
+      const questions = buildMentorQuestions(data);
+
+      return questions.map(question => {
+        const safeQuestion = escapeHtml(question);
+        return forPrint ? "<li>" + safeQuestion + "</li>" : "<li>" + safeQuestion + "</li>";
+      }).join("");
+    }
+
+    function updateMentorQuestions(data) {
+      mentorQuestionsList.innerHTML = buildMentorQuestionsHtml(data);
+    }
+
+    function updateSummary(data) {
+      const endAge = getViewEndAge();
+      const finalRow = data[data.length - 1];
+
+      const militaryExitChoice = getMilitaryExitChoice();
+
+      incomeStartLabel.textContent = "Income at age " + getCareerStartAge();
+      incomeStartSummary.textContent = money(getIncomeAtAge(getCareerStartAge()));
+      baseSummary.textContent = money(getBaselineExpenses());
+      retirementStatusSummary.textContent = getMilitaryExitStatusText();
+      pensionSummary.textContent = getPensionSummaryText(militaryExitChoice);
+      choiceSummaryLabel.textContent = "Choice expenses at age " + endAge;
+      netSummaryLabel.textContent = "Net cash at age " + endAge;
+      choiceSummary.textContent = money(finalRow.choiceExpenses);
+      netSummary.textContent = money(finalRow.netCash);
+      netWorthSummaryLabel.textContent = "Projected investment balance at age " + endAge;
+      netWorthSummary.textContent = money(finalRow.projectedNetWorth);
+      lifetimeIncomeSummary.textContent = money(finalRow.lifetimeIncome);
+      lifetimeExpensesSummary.textContent = money(finalRow.lifetimeExpenses);
+      updateAnnualTable(data);
+      updateAssumptionsPanel();
+      updateMentorQuestions(data);
+
+      const riskWarningHtml = buildRiskWarningHtml(data);
+      const hasCriticalRisk = getRiskInfo(data).firstNegativeBalance;
+
+      if (riskWarningHtml) {
+        warningBox.style.display = "block";
+        warningBox.classList.toggle("risk-critical", Boolean(hasCriticalRisk));
+        warningBox.classList.toggle("risk-warning", !hasCriticalRisk);
+        warningBox.innerHTML = riskWarningHtml;
+        alertsSection.classList.add("has-alerts");
+      } else {
+        warningBox.style.display = "none";
+        warningBox.classList.remove("risk-critical", "risk-warning");
+        warningBox.innerHTML = "";
+        alertsSection.classList.remove("has-alerts");
+      }
+
+      if (choices.length === 0) {
+        eventsList.innerHTML = "None yet — drag a tile onto the chart.";
+        return;
+      }
+
+      eventsList.innerHTML = choices
+        .slice()
+        .sort((a, b) => a.age - b.age)
+        .map(choice => {
+          const realIndex = choices.indexOf(choice);
+          const hiddenNote = choice.age > getViewEndAge() ? " — outside current view" : "";
+
+          const spouseText = choice.spouseIncome
+            ? `<div>Spouse income: +${money(choice.spouseIncome)}/mo until divorce</div>`
+            : "";
+          const divorceText = choice.type === "divorce"
+            ? `<div>Removes the active spouse income from this age forward.</div>`
+            : "";
+          const netText = choice.spouseIncome
+            ? `<div><strong>Net effect before divorce: ${money(choice.spouseIncome - choice.monthlyCost)}/mo</strong></div>`
+            : "";
+          const endAge = getChoiceEndAge(choice);
+          const durationText = choice.type === "militaryExit"
+            ? `<div>${getMilitaryExitDetailText(choice)}</div>`
+            : endAge
+              ? `<div>Duration: ${choice.durationYears} year${choice.durationYears === 1 ? "" : "s"} — cost ends at age ${endAge}</div>`
+              : `<div>Duration: ongoing</div>`;
+          const costText = choice.type === "militaryExit"
+            ? `<div>${getMilitaryExitCostText(choice)}</div>`
+            : `<div>${choice.costLabel}: -${money(choice.monthlyCost)}/mo</div>`;
+
+          return `
+            <div class="event-row">
+              <div>${choice.icon} <strong>${choice.label}</strong> at age ${choice.age}${hiddenNote}</div>
+              ${costText}
+              ${durationText}
+              ${spouseText}
+              ${divorceText}
+              ${netText}
+              <span class="remove" onclick="removeChoice(${realIndex})">remove</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+
+
+    function valueClass(value) {
+      if (value < 0) return "negative";
+      if (value > 0) return "positive";
+      return "";
+    }
+
+    function updateAnnualTable(data) {
+      annualTableBody.innerHTML = data.map(row => `
+        <tr>
+          <td>${row.age}</td>
+          <td>${money(row.annualIncome)}</td>
+          <td>${money(row.annualExpenses)}</td>
+          <td class="${valueClass(row.annualNetCash)}">${money(row.annualNetCash)}</td>
+          <td>${money(row.investmentGrowth)}</td>
+          <td class="${valueClass(row.projectedNetWorth)}">${money(row.projectedNetWorth)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function getSavedScenarios() {
+      try {
+        return JSON.parse(localStorage.getItem(SCENARIO_STORAGE_KEY)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function storeSavedScenarios(scenarios) {
+      localStorage.setItem(SCENARIO_STORAGE_KEY, JSON.stringify(scenarios));
+    }
+
+    function getCurrentScenarioSnapshot(name) {
+      const data = getData();
+      const finalRow = data[data.length - 1];
+
+      return {
+        id: Date.now().toString(),
+        name,
+        savedAt: new Date().toLocaleString(),
+        careerPath,
+        customStartIncome,
+        customBaseExpenses,
+        viewMode,
+        choices: choices.map(choice => ({ ...choice })),
+        summary: {
+          endAge: getViewEndAge(),
+          projectedNetWorth: finalRow.projectedNetWorth,
+          lifetimeIncome: finalRow.lifetimeIncome,
+          lifetimeExpenses: finalRow.lifetimeExpenses,
+          finalNetCash: finalRow.netCash
+        }
+      };
+    }
+
+    function saveCurrentScenario() {
+      const name = scenarioNameInput.value.trim();
+
+      if (!name) {
+        alert("Please enter a scenario name before saving.");
+        return;
+      }
+
+      const scenarios = getSavedScenarios();
+      scenarios.unshift(getCurrentScenarioSnapshot(name));
+      storeSavedScenarios(scenarios);
+
+      scenarioNameInput.value = "";
+      renderSavedScenarios();
+    }
+
+    function loadScenario(id) {
+      const scenario = getSavedScenarios().find(item => item.id === id);
+      if (!scenario) return;
+
+      careerPath = scenario.careerPath || "enlisted";
+      customStartIncome = Number(scenario.customStartIncome) || incomePaths[careerPath].startIncome;
+      customBaseExpenses = Number(scenario.customBaseExpenses) || baselineExpensesByCareer[careerPath];
+      viewMode = scenario.viewMode || "10";
+      choices = Array.isArray(scenario.choices) ? scenario.choices.map(choice => ({ ...choice })) : [];
+
+      careerSelect.value = careerPath;
+      monthlyIncomeInput.value = customStartIncome;
+      baseExpensesInput.value = customBaseExpenses;
+      viewSelect.value = viewMode;
+
+      draw();
+    }
+
+    function deleteScenario(id) {
+      const scenarios = getSavedScenarios().filter(item => item.id !== id);
+      storeSavedScenarios(scenarios);
+      renderSavedScenarios();
+    }
+
+    function renderSavedScenarios() {
+      const scenarios = getSavedScenarios();
+
+      if (!scenarios.length) {
+        savedScenariosList.innerHTML = "No saved scenarios yet.";
+        return;
+      }
+
+      savedScenariosList.innerHTML = scenarios.map(scenario => {
+        const choiceCount = Array.isArray(scenario.choices) ? scenario.choices.length : 0;
+        const summary = scenario.summary || {};
+        const endAge = summary.endAge || "?";
+        const projectedNetWorth = typeof summary.projectedNetWorth === "number" ? money(summary.projectedNetWorth) : "N/A";
+
+        return `
+          <div class="scenario-row">
+            <strong>${scenario.name}</strong>
+            <div class="scenario-meta">
+              ${scenario.savedAt || "Saved scenario"} • ${choiceCount} choice${choiceCount === 1 ? "" : "s"} • Investment balance at age ${endAge}: ${projectedNetWorth}
+            </div>
+            <div class="scenario-actions">
+              <button class="scenario-btn" onclick="loadScenario('${scenario.id}')">Load</button>
+              <button class="scenario-btn danger" onclick="deleteScenario('${scenario.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function buildReportMetric(label, value) {
+      return `
+        <div class="report-metric">
+          <div class="label">${escapeHtml(label)}</div>
+          <div class="value">${escapeHtml(value)}</div>
+        </div>
+      `;
+    }
+
+
+    function buildChoicesReportRows() {
+      if (!choices.length) {
+        return `<tr><td colspan="7">No choices added.</td></tr>`;
+      }
+
+      return choices
+        .slice()
+        .sort((a, b) => a.age - b.age)
+        .map(choice => {
+          const endAge = getChoiceEndAge(choice);
+          const duration = choice.type === "militaryExit"
+            ? "Service ends at selected age"
+            : endAge
+              ? `${choice.durationYears} year${choice.durationYears === 1 ? "" : "s"}, ends at age ${endAge}`
+              : "Ongoing";
+          const spouseIncome = choice.spouseIncome ? money(choice.spouseIncome) + "/mo" : "—";
+          const note = choice.type === "militaryExit"
+            ? getMilitaryExitDetailText(choice)
+            : choice.type === "divorce"
+              ? "Removes active spouse income"
+              : choice.spouseIncome
+                ? "Spouse income included until divorce"
+                : "";
+
+          return `
+            <tr>
+              <td>${escapeHtml(choice.age)}</td>
+              <td>${escapeHtml(choice.label)}</td>
+              <td>${escapeHtml(choice.type === "militaryExit" ? "Service decision" : choice.costLabel)}</td>
+              <td>${escapeHtml(choice.type === "militaryExit" ? "—" : money(choice.monthlyCost) + "/mo")}</td>
+              <td>${escapeHtml(duration)}</td>
+              <td>${escapeHtml(spouseIncome)}</td>
+              <td>${escapeHtml(note)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function buildAnnualReportRows(data) {
+      return data.map(row => `
+        <tr>
+          <td>${row.age}</td>
+          <td>${money(row.annualIncome)}</td>
+          <td>${money(row.annualExpenses)}</td>
+          <td>${money(row.annualNetCash)}</td>
+          <td>${money(row.investmentGrowth)}</td>
+          <td>${money(row.projectedNetWorth)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function getPrintableChartImage() {
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = canvas.width;
+      exportCanvas.height = canvas.height;
+
+      const exportCtx = exportCanvas.getContext("2d");
+      exportCtx.fillStyle = "#ffffff";
+      exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      exportCtx.drawImage(canvas, 0, 0);
+
+      return exportCanvas.toDataURL("image/png");
+    }
+
+    function printWhenReportImageIsReady() {
+      const reportImage = printReportContainer.querySelector(".report-chart");
+
+      if (!reportImage) {
+        window.print();
+        return;
+      }
+
+      const runPrint = () => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => window.print());
+        });
+      };
+
+      if (reportImage.complete && reportImage.naturalWidth > 0) {
+        runPrint();
+      } else {
+        reportImage.onload = runPrint;
+        reportImage.onerror = runPrint;
+      }
+    }
+
+    function printReport() {
+      draw();
+
+      const data = getData();
+      const finalRow = data[data.length - 1];
+      const endAge = getViewEndAge();
+      const chartImage = getPrintableChartImage();
+      const generatedAt = new Date().toLocaleString();
+      const careerLabel = incomePaths[careerPath].label;
+      const reportTitle = scenarioNameInput.value.trim() || "Life Choices Cashflow Report";
+      const warningHtml = buildReportRiskWarningHtml(data);
+      const hasRiskWarning = Boolean(getRiskInfo(data).firstAnnualDeficit || getRiskInfo(data).firstNegativeBalance);
+
+      const metricsHtml = [
+        buildReportMetric("Career", careerLabel),
+        buildReportMetric("Career start age", getCareerStartAge()),
+        buildReportMetric("Starting monthly income", money(customStartIncome)),
+        buildReportMetric("Base monthly expenses", money(customBaseExpenses)),
+        buildReportMetric("Military exit status", getMilitaryExitStatusText()),
+        buildReportMetric("Estimated military pension", getPensionSummaryText(getMilitaryExitChoice())),
+        buildReportMetric("Selected view", endAge === FULL_END_AGE ? "Full career to age " + FULL_END_AGE : "To age " + endAge),
+        buildReportMetric("Projected investment balance", money(finalRow.projectedNetWorth)),
+        buildReportMetric("Final monthly net cash", money(finalRow.netCash)),
+        buildReportMetric("Lifetime income", money(finalRow.lifetimeIncome)),
+        buildReportMetric("Lifetime expenses", money(finalRow.lifetimeExpenses))
+      ].join("");
+
+      printReportContainer.innerHTML = `
+        <div class="report-page">
+          <div class="report-header">
+            <h1>${escapeHtml(reportTitle)}</h1>
+            <div class="report-subtitle">
+              Generated ${escapeHtml(generatedAt)} from Life Choices Cashflow Visualizer. The projected investment balance shows accumulated savings plus investment growth, not full net worth. Positive savings are assumed to be invested at ${Math.round(INVESTMENT_RETURN * 100)}% per year.
+            </div>
+          </div>
+
+          <div class="report-section">
+            <h2>Scenario Summary</h2>
+            <div class="report-grid">${metricsHtml}</div>
+          </div>
+
+          <div class="report-section">
+            <h2>Model Assumptions</h2>
+            <div class="assumptions-grid">${buildAssumptionsHtml()}</div>
+            <div class="assumptions-note">
+              These assumptions are simplified for education and discussion, not personalized financial advice.
+            </div>
+          </div>
+
+          <div class="report-section">
+            <h2>Risk Summary</h2>
+            <div class="${hasRiskWarning ? "report-warning" : ""}">${warningHtml}</div>
+          </div>
+
+          <div class="report-section">
+            <h2>Mentor Discussion Questions</h2>
+            <ol class="mentor-list">${buildMentorQuestionsHtml(data, true)}</ol>
+          </div>
+
+
+          <div class="report-section">
+            <h2>Chart</h2>
+            <img class="report-chart" src="${chartImage}" alt="Cashflow chart" />
+          </div>
+
+          <div class="report-section">
+            <h2>Choices Made</h2>
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Choice</th>
+                  <th>Cost Type</th>
+                  <th>Monthly Cost</th>
+                  <th>Duration</th>
+                  <th>Spouse Income</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>${buildChoicesReportRows()}</tbody>
+            </table>
+          </div>
+
+          <div class="report-section">
+            <h2>Annual Snapshot</h2>
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Annual Income</th>
+                  <th>Annual Expenses</th>
+                  <th>Annual Net</th>
+                  <th>Investment Growth</th>
+                  <th>Projected Investment Balance</th>
+                </tr>
+              </thead>
+              <tbody>${buildAnnualReportRows(data)}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      printWhenReportImageIsReady();
+    }
+
+
+    function buildRiskWarningsText(data) {
+      const { firstAnnualDeficit, firstNegativeBalance, militaryExitChoice, pre20MilitaryExit } = getRiskInfo(data);
+      const warnings = [];
+
+      if (firstNegativeBalance) {
+        warnings.push(
+          "CRITICAL: Investment balance becomes negative at age " +
+          firstNegativeBalance.age +
+          " (" + money(firstNegativeBalance.projectedNetWorth) + ")."
+        );
+      }
+
+      if (firstAnnualDeficit) {
+        warnings.push(
+          "WARNING: Annual cashflow deficit starts at age " +
+          firstAnnualDeficit.age +
+          " (shortfall " + money(Math.abs(firstAnnualDeficit.annualNetCash)) + "/yr)."
+        );
+      }
+
+      if (pre20MilitaryExit) {
+        warnings.push(
+          "MILITARY EXIT: Before 20 years of service. " + getMilitaryExitDetailText(militaryExitChoice)
+        );
+      }
+
+      return warnings;
+    }
+
+    function collectMentorPayload() {
+      const data = getData();
+      const finalRow = data[data.length - 1];
+      const endAge = getViewEndAge();
+
+      return {
+        career: incomePaths[careerPath].label,
+        monthlyIncome: customStartIncome,
+        baseExpenses: customBaseExpenses,
+        view: viewSelect.options[viewSelect.selectedIndex].text,
+        viewEndAge: endAge,
+        lifeChoices: choices.map(choice => ({
+          type: choice.type,
+          label: choice.label,
+          age: choice.age,
+          monthlyCost: choice.monthlyCost,
+          costLabel: choice.costLabel,
+          spouseIncome: choice.spouseIncome || 0,
+          durationYears: choice.durationYears ?? null,
+          exitReason: choice.exitReason || null
+        })),
+        summary: {
+          incomeAtStart: getIncomeAtAge(getCareerStartAge()),
+          baseExpenses: getBaselineExpenses(),
+          militaryExitStatus: getMilitaryExitStatusText(),
+          estimatedPension: getPensionSummaryText(),
+          choiceExpensesAtEnd: finalRow.choiceExpenses,
+          netCashAtEnd: finalRow.netCash,
+          projectedInvestmentBalance: finalRow.projectedNetWorth,
+          lifetimeIncome: finalRow.lifetimeIncome,
+          lifetimeExpenses: finalRow.lifetimeExpenses
+        },
+        warnings: buildRiskWarningsText(data),
+        mentorQuestions: buildMentorQuestions(data)
+      };
+    }
+
+    function renderAiMentorResponse(result) {
+      aiMentorResponse.textContent = result.advice || "Review your scenario with a mentor and adjust choices as needed.";
+    }
+
+    async function askAiMentor() {
+      aiMentorResponseWrap.classList.add("is-visible");
+      aiMentorResponse.textContent = "Reviewing your scenario...";
+      askAiMentorBtn.disabled = true;
+
+      try {
+        const response = await fetch("/api/mentor", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(collectMentorPayload())
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || "Something went wrong while contacting the AI mentor.");
+        }
+
+        renderAiMentorResponse(result);
+      } catch (error) {
+        aiMentorResponse.innerHTML = `
+          <strong>Unable to reach AI Mentor</strong>
+          <div style="margin-top:8px;">${escapeHtml(error.message || "Please try again in a moment.")}</div>
+          <div style="margin-top:8px;opacity:0.75;font-size:12px;">Make sure you ran npm start and OPENAI_API_KEY is set on the server.</div>
+        `;
+      } finally {
+        askAiMentorBtn.disabled = false;
+      }
+    }
+
+    function removeChoice(index) {
+      choices.splice(index, 1);
+      draw();
+    }
+
+    function openCostModal(type, age) {
+      const data = choiceData[type];
+
+      pendingChoice = { type, age };
+
+      modalTitle.textContent = data.icon + " " + data.label;
+
+      if (type === "militaryExit") {
+        const yearsServed = Math.max(0, age - getCareerStartAge());
+        const isRetirementEligible = yearsServed >= MILITARY_RETIREMENT_YEARS;
+
+        modalSubtitle.innerHTML = isRetirementEligible
+          ? `
+            You have completed <strong>${yearsServed} years</strong> of military service.<br><br>
+            At 20+ years, this is treated as regular military retirement.
+          `
+          : `
+            You have completed <strong>${yearsServed} years</strong> of military service.<br><br>
+            Choose whether this is a regular separation or medical retirement / disability retirement.
+          `;
+      } else {
+        const durationText = data.defaultDurationYears
+          ? " This cost will last for " + data.durationLabel + "."
+          : " This cost will continue until removed or changed by another choice.";
+
+        modalSubtitle.textContent = "Dropped at age " + age + ". Choose the monthly cost." + durationText;
+      }
+
+      customCostInput.value = "";
+      spouseIncomeInput.value = "";
+      customCostSection.style.display = type === "militaryExit" ? "none" : "block";
+      spouseIncomeSection.style.display = type === "marriage" ? "block" : "none";
+
+      if (type === "militaryExit") {
+        const yearsServed = Math.max(0, age - getCareerStartAge());
+        const isRetirementEligible = yearsServed >= MILITARY_RETIREMENT_YEARS;
+
+        presetGrid.innerHTML = isRetirementEligible
+          ? `
+            <button class="preset-btn" onclick="selectMilitaryExit('retirement')">
+              <div>
+                <strong>Military Retirement</strong>
+                <span>Active-duty income ends. Estimated military pension and retiree medical benefits begin.</span>
+              </div>
+            </button>
+          `
+          : `
+            <button class="preset-btn" onclick="selectMilitaryExit('regular')">
+              <div>
+                <strong>Regular Separation Before 20 Years</strong>
+                <span>Active-duty income ends. No military pension or retiree medical benefits begin.</span>
+              </div>
+            </button>
+            <button class="preset-btn" onclick="selectMilitaryExit('medical')">
+              <div>
+                <strong>Medical Retirement / Disability Retirement</strong>
+                <span>TRICARE may be available if placed on TDRL/PDRL. Disability retirement pay is not calculated.</span>
+              </div>
+            </button>
+          `;
+      } else {
+        presetGrid.innerHTML = data.presets.map((preset, index) => `
+          <button class="preset-btn" onclick="selectPreset(${index})">
+            <div>
+              <strong>${preset.name}</strong>
+              <span>${preset.description}</span>
+            </div>
+            <strong>${money(preset.monthlyCost)}/mo</strong>
+          </button>
+        `).join("");
+      }
+
+      costModal.style.display = "flex";
+    }
+
+    function closeCostModal() {
+      costModal.style.display = "none";
+      pendingChoice = null;
+      customCostInput.value = "";
+      spouseIncomeInput.value = "";
+      customCostSection.style.display = "block";
+      spouseIncomeSection.style.display = "none";
+    }
+
+    function selectMilitaryExit(exitReason) {
+      if (!pendingChoice || pendingChoice.type !== "militaryExit") return;
+
+      const data = choiceData[pendingChoice.type];
+      const reasonLabels = {
+        regular: "Regular Separation Before 20 Years",
+        medical: "Medical Retirement / Disability Retirement",
+        retirement: "Military Retirement"
+      };
+
+      choices = choices.filter(choice => choice.type !== "militaryExit");
+
+      choices.push({
+        type: pendingChoice.type,
+        label: data.label,
+        icon: data.icon,
+        age: pendingChoice.age,
+        monthlyCost: 0,
+        costLabel: reasonLabels[exitReason] || "Military Exit",
+        spouseIncome: 0,
+        durationYears: getChoiceDurationYears(pendingChoice.type),
+        exitReason
+      });
+
+      closeCostModal();
+      draw();
+    }
+
+    function selectPreset(index) {
+      if (!pendingChoice) return;
+
+      const data = choiceData[pendingChoice.type];
+      const preset = data.presets[index];
+
+      const spouseIncome = pendingChoice.type === "marriage"
+        ? Math.max(0, Number(spouseIncomeInput.value) || 0)
+        : 0;
+
+      if (pendingChoice.type === "militaryExit") {
+        choices = choices.filter(choice => choice.type !== "militaryExit");
+      }
+
+      choices.push({
+        type: pendingChoice.type,
+        label: data.label,
+        icon: data.icon,
+        age: pendingChoice.age,
+        monthlyCost: preset.monthlyCost,
+        costLabel: preset.name,
+        spouseIncome,
+        durationYears: getChoiceDurationYears(pendingChoice.type)
+      });
+
+      closeCostModal();
+      draw();
+    }
+
+    function useCustomCost() {
+      if (!pendingChoice) return;
+
+      const customCost = Number(customCostInput.value);
+
+      if (!customCost || customCost < 0) {
+        alert("Please enter a valid monthly cost.");
+        return;
+      }
+
+      const data = choiceData[pendingChoice.type];
+
+      const spouseIncome = pendingChoice.type === "marriage"
+        ? Math.max(0, Number(spouseIncomeInput.value) || 0)
+        : 0;
+
+      choices.push({
+        type: pendingChoice.type,
+        label: data.label,
+        icon: data.icon,
+        age: pendingChoice.age,
+        monthlyCost: customCost,
+        costLabel: "Custom",
+        spouseIncome,
+        durationYears: getChoiceDurationYears(pendingChoice.type)
+      });
+
+      closeCostModal();
+      draw();
+    }
+
+    function showTooltip(clientX, clientY) {
+      if (!lastChart || !lastData.length) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      if (
+        x < lastChart.left ||
+        x > lastChart.right ||
+        y < lastChart.top ||
+        y > lastChart.bottom
+      ) {
+        tooltip.style.display = "none";
+        return;
+      }
+
+      const age = xToAge(x, lastChart.left, lastChart.width);
+      const row = lastData.find(item => item.age === age);
+
+      if (!row) return;
+
+      tooltip.innerHTML = `
+        <strong>Age ${row.age}</strong><br>
+        Income: ${money(row.income)}<br>
+        Military exit status: ${getMilitaryExitStatusText()}<br>
+        Spouse income included: ${money(getSpouseIncomeAtAge(row.age))}<br>
+        Base expenses: ${money(row.baselineExpenses)}<br>
+        After choices: ${money(row.afterChoiceExpenses)}<br>
+        Monthly net cash: ${money(row.netCash)}<br>
+        Annual net cash: ${money(row.annualNetCash)}<br>
+        Investment growth: ${money(row.investmentGrowth)}<br>
+        Projected investment balance: ${money(row.projectedNetWorth)}
+      `;
+
+      tooltip.style.display = "block";
+
+      const tooltipX = Math.min(x + 14, rect.width - 175);
+      const tooltipY = Math.max(y - 90, 8);
+
+      tooltip.style.left = tooltipX + "px";
+      tooltip.style.top = tooltipY + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.style.display = "none";
+    }
+
+    function getChoiceIndexAtPoint(clientX, clientY) {
+      if (!lastChart) return -1;
+
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      for (let i = choices.length - 1; i >= 0; i--) {
+        const choice = choices[i];
+
+        if (choice.age > getViewEndAge()) continue;
+
+        const iconX = ageToX(choice.age, lastChart.left, lastChart.width);
+        const iconY = ICON_BAND_TOP + ICON_BAND_HEIGHT / 2;
+
+        const withinX = Math.abs(x - iconX) <= 22;
+        const withinY = Math.abs(y - iconY) <= 24;
+
+        if (withinX && withinY) {
+          return i;
+        }
+      }
+
+      return -1;
+    }
+
+    function moveExistingChoice(clientX) {
+      if (movingChoiceIndex === null || !lastChart) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const newAge = xToAge(x, lastChart.left, lastChart.width);
+
+      choices[movingChoiceIndex].age = newAge;
+      draw();
+    }
+
+    let dragEl = null;
+    let dragType = null;
+    let movingChoiceIndex = null;
+
+    document.querySelectorAll(".choice").forEach(choice => {
+      choice.addEventListener("pointerdown", e => {
+        dragType = choice.dataset.type;
+
+        dragEl = choice.cloneNode(true);
+        dragEl.classList.add("dragging");
+        document.body.appendChild(dragEl);
+
+        moveDrag(e.clientX, e.clientY);
+
+        choice.setPointerCapture(e.pointerId);
+      });
+
+      choice.addEventListener("pointermove", e => {
+        if (!dragEl) return;
+        moveDrag(e.clientX, e.clientY);
+      });
+
+      choice.addEventListener("pointerup", e => {
+        if (!dragEl) return;
+
+        const rect = canvas.getBoundingClientRect();
+
+        const insideChart =
+          e.clientX >= rect.left &&
+          e.clientX <= rect.right &&
+          e.clientY >= rect.top &&
+          e.clientY <= rect.bottom;
+
+        if (insideChart) {
+          const localX = e.clientX - rect.left;
+          const chartLeft = lastChart ? lastChart.left : 76;
+          const chartWidth = lastChart ? lastChart.width : rect.width - 226;
+          const age = xToAge(localX, chartLeft, chartWidth);
+
+          openCostModal(dragType, age);
+        }
+
+        dragEl.remove();
+        dragEl = null;
+        dragType = null;
+      });
+    });
+
+    function moveDrag(x, y) {
+      dragEl.style.left = x + "px";
+      dragEl.style.top = y + "px";
+    }
+
+    careerSelect.addEventListener("change", e => {
+      selectCareer(e.target.value);
+    });
+
+    monthlyIncomeInput.addEventListener("input", e => {
+      const value = Number(e.target.value);
+      customStartIncome = value >= 0 ? value : incomePaths[careerPath].startIncome;
+      draw();
+    });
+
+    baseExpensesInput.addEventListener("input", e => {
+      const value = Number(e.target.value);
+      customBaseExpenses = value >= 0 ? value : baselineExpensesByCareer[careerPath];
+      draw();
+    });
+
+    viewSelect.addEventListener("change", e => {
+      viewMode = e.target.value;
+      draw();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      choices = [];
+      customStartIncome = incomePaths[careerPath].startIncome;
+      customBaseExpenses = baselineExpensesByCareer[careerPath];
+      monthlyIncomeInput.value = customStartIncome;
+      baseExpensesInput.value = customBaseExpenses;
+      draw();
+    });
+
+    assumptionsHeader.addEventListener("click", () => {
+      assumptionsPanel.classList.toggle("open");
+      assumptionsToggle.textContent = assumptionsPanel.classList.contains("open") ? "hide" : "show";
+    });
+
+    mentorHeader.addEventListener("click", () => {
+      mentorPanel.classList.toggle("open");
+      mentorToggle.textContent = mentorPanel.classList.contains("open") ? "hide" : "show";
+    });
+
+    customCostBtn.addEventListener("click", useCustomCost);
+    cancelModalBtn.addEventListener("click", closeCostModal);
+    saveScenarioBtn.addEventListener("click", saveCurrentScenario);
+    printReportBtn.addEventListener("click", printReport);
+    askAiMentorBtn.addEventListener("click", askAiMentor);
+    scenarioNameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") saveCurrentScenario();
+    });
+
+    costModal.addEventListener("click", e => {
+      if (e.target === costModal) closeCostModal();
+    });
+
+    canvas.addEventListener("pointerdown", e => {
+      const choiceIndex = getChoiceIndexAtPoint(e.clientX, e.clientY);
+
+      if (choiceIndex === -1) return;
+
+      movingChoiceIndex = choiceIndex;
+      hideTooltip();
+      canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor = "grabbing";
+      e.preventDefault();
+    });
+
+    canvas.addEventListener("pointermove", e => {
+      if (movingChoiceIndex !== null) {
+        moveExistingChoice(e.clientX);
+        e.preventDefault();
+        return;
+      }
+
+      const choiceIndex = getChoiceIndexAtPoint(e.clientX, e.clientY);
+      canvas.style.cursor = choiceIndex === -1 ? "default" : "grab";
+    });
+
+    canvas.addEventListener("pointerup", e => {
+      if (movingChoiceIndex !== null) {
+        moveExistingChoice(e.clientX);
+        movingChoiceIndex = null;
+        canvas.style.cursor = "default";
+        e.preventDefault();
+      }
+    });
+
+    canvas.addEventListener("pointercancel", () => {
+      movingChoiceIndex = null;
+      canvas.style.cursor = "default";
+    });
+
+    canvas.addEventListener("mousemove", e => {
+      if (movingChoiceIndex !== null) return;
+      showTooltip(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      if (movingChoiceIndex === null) {
+        canvas.style.cursor = "default";
+      }
+
+      hideTooltip();
+    });
+
+    canvas.addEventListener("touchstart", e => {
+      if (movingChoiceIndex !== null) return;
+      if (!e.touches.length) return;
+      showTooltip(e.touches[0].clientX, e.touches[0].clientY);
+    });
+
+    canvas.addEventListener("touchmove", e => {
+      if (movingChoiceIndex !== null) return;
+      if (!e.touches.length) return;
+      showTooltip(e.touches[0].clientX, e.touches[0].clientY);
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(() => resizeCanvas()).observe(canvas.parentElement);
+    }
+
+    monthlyIncomeInput.value = customStartIncome;
+    baseExpensesInput.value = customBaseExpenses;
+    renderSavedScenarios();
+    resizeCanvas();
+  </script>
+</body>
+</html>
